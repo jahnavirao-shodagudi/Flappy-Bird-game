@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>FLAPPY BIRD — 2D Arcade Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="arcade-shell">
+    <section class="stage-card" aria-label="Flappy Bird Arcade Screen">
+      <canvas id="gameCanvas" width="480" height="720"></canvas>
+
+      <!-- Live HUD during Gameplay -->
+      <div id="hudOverlay" class="hud-overlay hidden">
+        <div class="hud-top">
+          <div class="hud-score-wrap">
+            <span id="liveScore" class="live-score">0</span>
+            <span id="difficultyLabel" class="difficulty-label">Speed 1.0x</span>
+          </div>
+          <div class="hud-actions">
+            <button id="muteBtn" class="icon-btn" type="button" title="Toggle Sound (M)" aria-label="Toggle Sound">
+              <span id="muteIcon">🔊</span>
+            </button>
+            <button id="pauseBtn" class="icon-btn" type="button" title="Pause Game (P)" aria-label="Pause Game">
+              ⏸
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN 1: MAIN MENU -->
+      <div id="menuScreen" class="screen-overlay">
+        <div class="menu-panel">
+          <div class="logo-wrap">
+            <h1 class="game-logo">FLAPPY <span>BIRD</span></h1>
+            <p class="subtitle">Arcade Sky Runner</p>
+          </div>
+
+          <div class="best-strip">
+            <div class="stat-item">
+              <span class="stat-label">Personal Best</span>
+              <strong id="menuBestScore" class="stat-value">0</strong>
+            </div>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <div class="stat-item">
+              <span class="stat-label">World Record</span>
+              <strong id="menuGlobalBest" class="stat-value">—</strong>
+            </div>
+          </div>
+
+          <div class="menu-actions">
+            <button id="playBtn" class="btn btn-primary" type="button">Play Now</button>
+            <button id="leaderboardBtn" class="btn btn-secondary" type="button">Leaderboard</button>
+          </div>
+
+          <div class="controls-card">
+            <h2>How to Play</h2>
+            <ul>
+              <li><strong>Click / Tap</strong> or press <kbd>Space</kbd> / <kbd>↑</kbd> to flap upward.</li>
+              <li>Fly smoothly between green pipes to earn points.</li>
+              <li>Speed increases as your score climbs. Press <kbd>P</kbd> to pause.</li>
+            </ul>
+          </div>
+
+          <div class="audio-row">
+            <button id="menuMusicBtn" class="text-toggle" type="button">Music: On</button>
+            <span class="dot-sep" aria-hidden="true">·</span>
+            <button id="menuSfxBtn" class="text-toggle" type="button">Sound FX: On</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAUSE OVERLAY -->
+      <div id="pauseScreen" class="screen-overlay hidden">
+        <div class="modal-card">
+          <h2 class="modal-title">Game Paused</h2>
+          <p class="modal-subtitle">Take a breather — your run is saved right here.</p>
+          <div class="stack-actions">
+            <button id="resumeBtn" class="btn btn-primary" type="button">Resume</button>
+            <button id="pauseRestartBtn" class="btn btn-secondary" type="button">Restart</button>
+            <button id="pauseMenuBtn" class="btn btn-ghost" type="button">Main Menu</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN 3: GAME OVER -->
+      <div id="gameOverScreen" class="screen-overlay hidden">
+        <div class="modal-card gameover-card">
+          <h2 class="modal-title gameover-title">Game Over</h2>
+
+          <div class="score-board">
+            <div class="medal-slot">
+              <div id="medalBadge" class="medal-badge medal-none">★</div>
+              <span id="medalLabel" class="medal-name">No Medal</span>
+            </div>
+            <div class="score-figures">
+              <div class="figure-row">
+                <span>Final Score</span>
+                <strong id="finalScore" class="tabular">0</strong>
+              </div>
+              <div class="figure-row">
+                <span>Best Score</span>
+                <strong id="gameOverBest" class="tabular">0</strong>
+              </div>
+              <p id="newRecordBanner" class="new-record hidden">New Personal Best!</p>
+            </div>
+          </div>
+
+          <form id="submitScoreForm" class="score-submit-form">
+            <label for="playerNameInput" class="sr-only">Player Name</label>
+            <input
+              id="playerNameInput"
+              type="text"
+              maxlength="24"
+              placeholder="Enter name for leaderboard"
+              autocomplete="nickname"
+              required
+            />
+            <button id="saveScoreBtn" class="btn btn-accent" type="submit">Save</button>
+          </form>
+          <p id="submitFeedback" class="submit-feedback" aria-live="polite"></p>
+
+          <div class="row-actions">
+            <button id="restartBtn" class="btn btn-primary" type="button">Play Again</button>
+            <button id="gameOverMenuBtn" class="btn btn-secondary" type="button">Main Menu</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN 4: LEADERBOARD -->
+      <div id="leaderboardScreen" class="screen-overlay hidden">
+        <div class="modal-card leaderboard-card">
+          <div class="leaderboard-head">
+            <div>
+              <h2 class="modal-title">Top 20 Leaderboard</h2>
+              <p id="leaderboardSource" class="modal-subtitle">Connecting to server...</p>
+            </div>
+            <button id="closeLeaderboardBtn" class="icon-btn dark-icon" type="button" aria-label="Close Leaderboard">✕</button>
+          </div>
+
+          <div class="leaderboard-list-wrap">
+            <table class="leaderboard-table">
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Player</th>
+                  <th class="right">Score</th>
+                </tr>
+              </thead>
+              <tbody id="leaderboardBody">
+                <tr>
+                  <td colspan="3" class="empty-cell">Loading scores...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="row-actions">
+            <button id="refreshLeaderboardBtn" class="btn btn-secondary" type="button">Refresh</button>
+            <button id="leaderboardBackBtn" class="btn btn-primary" type="button">Back to Menu</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "engine": "Web Audio API Procedural Arcade Synthesizer",
+  "tracks": {
+    "bgm": {
+      "tempoBpm": 132,
+      "wave": "triangle",
+      "description": "Upbeat cheerful 8-bar arcade chiptune loop"
+    }
+  },
+  "sfx": {
+    "flap": { "type": "sine_sweep", "startHz": 320, "endHz": 580, "durationMs": 90 },
+    "score": { "type": "dual_tone", "notesHz": [659.25, 987.77], "durationMs": 140 },
+    "milestone": { "type": "arpeggio", "notesHz": [523.25, 659.25, 783.99, 1046.5], "durationMs": 260 },
+    "crash": { "type": "noise_thud", "startHz": 180, "endHz": 45, "durationMs": 220 },
+    "click": { "type": "triangle", "freqHz": 520, "durationMs": 45 }
+  }
+}

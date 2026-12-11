@@ -1,0 +1,32 @@
+[
+  {
+    "id": "seed-01",
+    "player_name": "SkyAce",
+    "score": 42,
+    "created_at": "2026-01-15T10:30:00+00:00"
+  },
+  {
+    "id": "seed-02",
+    "player_name": "WingMaster",
+    "score": 31,
+    "created_at": "2026-01-16T14:20:00+00:00"
+  },
+  {
+    "id": "seed-03",
+    "player_name": "PixelPilot",
+    "score": 24,
+    "created_at": "2026-01-17T09:15:00+00:00"
+  },
+  {
+    "id": "seed-04",
+    "player_name": "CloudHopper",
+    "score": 18,
+    "created_at": "2026-01-18T18:45:00+00:00"
+  },
+  {
+    "id": "seed-05",
+    "player_name": "DashRookie",
+    "score": 11,
+    "created_at": "2026-01-19T12:05:00+00:00"
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "flapFeathers": {
+    "count": 5,
+    "colors": ["#FEF08A", "#FDE047", "#FFFFFF"],
+    "gravity": 260,
+    "lifeSeconds": 0.45
+  },
+  "scoreBurst": {
+    "count": 12,
+    "colors": ["#FACC15", "#4ADE80", "#38BDF8", "#FFFFFF"],
+    "gravity": 120,
+    "lifeSeconds": 0.65
+  },
+  "crashImpact": {
+    "count": 18,
+    "colors": ["#F97316", "#EF4444", "#FACC15", "#FFFFFF"],
+    "gravity": 420,
+    "lifeSeconds": 0.75
+  }
+}

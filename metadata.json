@@ -1,0 +1,6 @@
+{
+  "name": "Flappy Dash",
+  "description": "A polished 2D arcade game with custom Canvas graphics, synthesized audio, physics, and a Python FastAPI leaderboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

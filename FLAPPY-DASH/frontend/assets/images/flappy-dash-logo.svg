@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 110" width="420" height="110">
+  <defs>
+    <linearGradient id="logoGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FEF08A" />
+      <stop offset="55%" stop-color="#FACC15" />
+      <stop offset="100%" stop-color="#EA580C" />
+    </linearGradient>
+  </defs>
+  <text x="210" y="72" text-anchor="middle" font-family="Outfit, Arial Black, sans-serif" font-weight="900" font-size="56" letter-spacing="2" fill="#0F172A" stroke="#0F172A" stroke-width="10" stroke-linejoin="round">FLAPPY BIRD</text>
+  <text x="210" y="68" text-anchor="middle" font-family="Outfit, Arial Black, sans-serif" font-weight="900" font-size="56" letter-spacing="2" fill="url(#logoGold)" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round">FLAPPY BIRD</text>
+</svg>
